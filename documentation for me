@@ -1,0 +1,49 @@
+START
+│
+├──► Initialize Text-to-Speech Engine (pyttsx3)
+│    └── Define speak(text) function
+│
+├──► Define evaluate_math(command)
+│    ├── Replace words like 'plus', 'minus', etc. with math symbols
+│    ├── Use regex to filter valid characters
+│    └── Evaluate math expression with eval()
+│
+├──► Define processCommand(command)
+│    ├── IF command contains "open"
+│    │    ├── Extract website name
+│    │    ├── Auto-complete with .com if needed
+│    │    └── Use webbrowser to open site
+│    │
+│    ├── ELIF command contains math phrases
+│    │    ├── Call evaluate_math()
+│    │    └── Speak the result
+│    │
+│    ├── ELIF command contains "help"
+│    │    └── Speak supported command examples
+│    │
+│    ├── ELIF command contains "exit"
+│    │    └── Speak farewell and exit the program
+│    │
+│    └── ELSE
+│         └── Speak fallback/default response
+│
+├──► Initialize speech recognizer (sr.Recognizer)
+│
+├──► Welcome message via speak()
+│
+├──► Begin infinite loop
+│    └── While True:
+│         ├── Listen for audio input (using microphone)
+│         ├── Recognize speech via Google recognizer
+│         ├── IF hotword "kendra" is in the command
+│         │    ├── Speak "Yes Lakshita, what should I do?"
+│         │    ├── Listen again for next command
+│         │    └── Pass that command to processCommand()
+│         │
+│         └── HANDLE exceptions:
+│              ├── WaitTimeoutError – print timeout message
+│              ├── UnknownValueError – could not understand
+│              ├── RequestError – API/network failure
+│              └── Any other error – print unexpected error
+│
+└──► Wait for a moment (time.sleep) before looping again
